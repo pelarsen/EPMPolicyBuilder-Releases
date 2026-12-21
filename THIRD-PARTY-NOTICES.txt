@@ -1,4 +1,4 @@
-EPM Policy Builder 1.0.9.0 - third-party licenses and notices
+EPM Policy Builder 1.0.10.0 - third-party licenses and notices
 The Endvanta MIT license does not replace the licenses of third-party components.
 These notices also include build-time dependencies; not every listed package is redistributed.
 

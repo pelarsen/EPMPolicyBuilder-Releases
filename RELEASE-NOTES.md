@@ -1,4 +1,4 @@
-# EPM Policy Builder 1.0.9.0
+# EPM Policy Builder 1.0.10.0
 
 Signed direct-download release from Endvanta for Windows ARM64 and x64.
 
@@ -14,38 +14,43 @@ All installers include .NET and Windows App SDK runtimes and are signed and
 timestamped using Endvanta's Azure Artifact Signing profile.
 Package family: `EPMPolicyBuilder_gttd7fk4ts0sj`.
 
-## New in 1.0.9.0
+## Fixed in 1.0.10.0
 
-**Create rule from Support Approval data.** Select a pending or historical request
-and choose Create rule. Its filename, SHA-256 hash, directory, product, internal
-name, version, description, and publisher populate a fresh Rule Builder draft.
+**Signing certificates are now included when creating a rule from Support Approval.**
+The app previously copied file metadata but omitted Intune's `publisherCert` data.
+It now imports the public signing certificates and includes the selected certificate
+in the generated policy JSON, alongside the filename, SHA-256 hash, directory,
+product, internal name, version, and description supplied by Intune.
 
-The draft defaults to Support Approved with rules required for child processes.
-Previous certificate, validation, and elevation settings do not leak into the
-new draft. Missing/invalid filenames or SHA-256 hashes block creation with an
-explanation. Review the draft, build the rule, and explicitly choose an existing
-policy or Create New Policy before uploading.
+- A request with one certificate automatically selects it for the draft.
+- Requests with multiple signer certificates offer a signer selector in Rule Builder.
+- Certificate subject, thumbprint, and expiry are displayed for review.
+- Missing certificate data is explained; the draft can still use the required file hash.
+- Malformed certificate data blocks draft creation instead of silently omitting the certificate.
+- Unreadable certificate files produce an explicit build error, not a path string in the policy payload.
+- Previous request certificates are cleared when loading a new unsigned request draft.
 
-Creating a draft does not approve a request, upload a policy, or assign it.
-The request's existing approved status does not grant automatic elevation in
-the generated rule.
+Imported certificates are exported as public `.cer` files in
+`%TEMP%\EPMPolicyBuilder_Certs`. Importing does not validate the original file's
+signature or establish certificate trust. Review the signer and policy conditions.
 
-## Included functionality
+The draft still defaults to **Support Approved** with rules required for child
+processes. Creating a draft does not approve a request, upload a policy, or assign it.
+Existing request approval does not silently grant automatic elevation in the rule.
 
-- Support Approval listing, details, pending/history filtering, and confirmation-protected decisions.
-- Fresh request-state checks before decisions, without automatically retrying decisions.
-- Intune V2 application-report export and locally filtered unmanaged elevations.
-- Sortable Rule Suggestions columns.
-- File analysis, certificate metadata, rule authoring, and policy JSON preview.
-- About / Version showing the installed package version.
+All functionality from [1.0.9.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.9.0)
+remains available, including Support Approval decisions, Intune V2 application reports,
+sortable Rule Suggestions, file analysis, policy authoring, and About / Version.
 
 ## Verification and limitations
 
-Regression checks cover report/certificate handling, sorting, request decisions,
-request-to-rule metadata conversion, safe defaults, and the generated policy payload.
-The installed ARM64 UI workflow was checked with live approved and pending requests
-through rule creation and new-policy preview. No policy was uploaded or assigned
-during those checks. The x64 installer was built and its signature verified.
+Regression checks cover certificate decoding, duplicate and multiple signers,
+invalid certificate data, draft isolation, complete file metadata, and exact
+certificate content in the policy payload, alongside existing report and request tests.
+The installed ARM64 app was checked with two live signed requests, including a
+multi-signer request. Changing the signer was verified through the final policy
+JSON preview. No policy was uploaded or assigned during those checks.
+The x64 installer was built and its signature verified.
 
 Microsoft Graph beta APIs can change. Intune licensing, consent, RBAC, and tenant
 policies still apply. Review uncertain decision results before retrying, and

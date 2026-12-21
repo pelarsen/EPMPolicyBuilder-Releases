@@ -7,13 +7,13 @@ source code. It is an independent tool, not a Microsoft product.
 
 ## Download and install
 
-Current release: **[1.0.9.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.9.0)**.
+Current release: **[1.0.10.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.10.0)**.
 
 | Download | Use |
 | --- | --- |
-| [Signed ARM64 + x64 MSIX bundle](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.9.0/EPMPolicyBuilder_1.0.9.0_arm64_x64.msixbundle) | Recommended: Windows selects the appropriate architecture |
-| [ARM64 MSIX](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.9.0/EPMPolicyBuilder_1.0.9.0_arm64.msix) | Windows on ARM |
-| [x64 MSIX](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.9.0/EPMPolicyBuilder_1.0.9.0_x64.msix) | Intel/AMD x64 Windows |
+| [Signed ARM64 + x64 MSIX bundle](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.10.0/EPMPolicyBuilder_1.0.10.0_arm64_x64.msixbundle) | Recommended: Windows selects the appropriate architecture |
+| [ARM64 MSIX](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.10.0/EPMPolicyBuilder_1.0.10.0_arm64.msix) | Windows on ARM |
+| [x64 MSIX](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.10.0/EPMPolicyBuilder_1.0.10.0_x64.msix) | Intel/AMD x64 Windows |
 
 Open the downloaded installer with Windows App Installer. The packages include
 the .NET and Windows App SDK runtimes; no separate runtime installation is needed.
@@ -29,7 +29,7 @@ ZIPs are not included.
 Verify downloads with the release's **SHA256SUMS.txt**:
 
 ```powershell
-Get-FileHash .\EPMPolicyBuilder_1.0.9.0_arm64_x64.msixbundle -Algorithm SHA256
+Get-FileHash .\EPMPolicyBuilder_1.0.10.0_arm64_x64.msixbundle -Algorithm SHA256
 ```
 
 ## Features
@@ -39,7 +39,7 @@ Get-FileHash .\EPMPolicyBuilder_1.0.9.0_arm64_x64.msixbundle -Algorithm SHA256
 - Read Intune's application elevation report and sort Rule Suggestions.
 - View support-approved elevation requests, application details, and review history.
 - Approve or deny pending requests after confirmation, with optional reviewer justification.
-- Create hash-based rule drafts from pending or historical support-approved requests.
+- Create rule drafts from pending or historical support-approved requests, including file hashes and available signing certificates.
 - Preview rule JSON and add a rule to an existing EPM policy or create a new policy.
 - View the installed application version in About / Version.
 
@@ -52,8 +52,15 @@ Get-FileHash .\EPMPolicyBuilder_1.0.9.0_arm64_x64.msixbundle -Algorithm SHA256
 5. Choose an existing policy or **Create New Policy**, review the target and name, then explicitly upload.
 
 A valid filename and SHA-256 hash are required. The draft carries the file
-directory, product, internal name, version, description, and publisher where
-available. It defaults to **Support Approved** with rules required for child
+directory, product, internal name, version, description, publisher, and public
+signing certificates where available. Certificates from Intune's `publisherCert`
+field are imported and selected for inclusion in the policy. When a request has
+multiple signers, choose the certificate in Rule Builder. Missing certificates
+are explained; unreadable certificate data blocks draft creation rather than
+silently creating a rule without its certificate. Importing certificate data
+does not validate the original file's signature or establish certificate trust.
+
+The draft defaults to **Support Approved** with rules required for child
 processes. You can change the elevation behavior before uploading.
 Creating a draft does not approve a request, upload a policy, or assign it.
 Existing request approval does not silently turn the draft into an automatic-elevation rule.

@@ -2,7 +2,7 @@
 
 **Publisher:** Endvanta
 
-**Effective date:** 20 December 2026
+**Effective date:** 21 December 2026
 
 **Privacy contact:** per@endvanta.com
 
@@ -52,11 +52,16 @@ the report in memory. Report data can include application filenames, publishers,
 versions, hashes, elevation types, and counts.
 
 Support Approval reads request IDs, user and device identifiers, application
-metadata, timestamps, expiry/status information, and request/reviewer
+metadata (including public signing certificates when supplied), timestamps,
+expiry/status information, and request/reviewer
 justifications. Approve and Deny send the selected request ID and optional
 reviewer justification to Microsoft Graph only after the decision is confirmed.
 
 Creating a rule draft copies relevant file metadata into the local rule builder.
+Public signing certificates from Intune's `publisherCert` field are decoded and
+exported as `.cer` files under `%TEMP%\EPMPolicyBuilder_Certs` for rule authoring.
+These files can remain after the app closes. When multiple signer certificates
+are available, the administrator can choose which one to include in the rule.
 The generated rule description can include the source request ID.
 It does not itself submit a request decision or upload or assign a policy.
 
