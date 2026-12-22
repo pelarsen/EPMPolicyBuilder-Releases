@@ -65,6 +65,26 @@ are available, the administrator can choose which one to include in the rule.
 The generated rule description can include the source request ID.
 It does not itself submit a request decision or upload or assign a policy.
 
+## Optional notification beta
+
+The separate EPM Policy Builder Beta app can check elevation requests every
+60 seconds while it is open, connected, and monitoring is enabled. This uses the
+same Microsoft Graph request data described above; it is local polling, not an
+Endvanta notification service. Monitoring also works while minimized and stops
+when disabled, disconnected, or the app closes.
+
+The beta saves its notification-toggle preference in its own application-local
+settings. Notifications default to enabled. Request IDs used to recognize new
+requests are held in memory for the monitoring session, not a notification database.
+The first successful check establishes a baseline without notifying about backlog.
+
+Windows notifications contain generic text and a request count, not user/device
+identities, filenames, tenant identifiers, or justifications. Windows manages
+delivered notifications; the app sets them to expire after one hour and on reboot.
+Clicking a notification opens Support Approval without approving a request or
+uploading a policy. Windows notification settings and Do not disturb can affect
+delivery. The beta also provides an explicit test-notification button.
+
 ## Policy upload and recipients
 
 When you explicitly choose upload, the app sends the generated rule/policy content
