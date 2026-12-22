@@ -9,6 +9,10 @@ source code. It is an independent tool, not a Microsoft product.
 
 Current release: **[1.0.10.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.10.0)**.
 
+**Optional notification beta:** [1.1.0 Beta 1](BETA.md) adds Windows notifications
+for new support-approved requests while the app is open and connected.
+It installs as a separate beta app; the stable release below is unchanged.
+
 | Download | Use |
 | --- | --- |
 | [Signed ARM64 + x64 MSIX bundle](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/download/v1.0.10.0/EPMPolicyBuilder_1.0.10.0_arm64_x64.msixbundle) | Recommended: Windows selects the appropriate architecture |
