@@ -2,7 +2,7 @@
 
 **Publisher:** Endvanta
 
-**Effective date:** 23 December 2026
+**Effective date:** 24 December 2026
 
 **Privacy contact:** per@endvanta.com
 
@@ -85,7 +85,7 @@ Clicking a notification opens Support Approval without approving a request or
 uploading a policy. Windows notification settings and Do not disturb can affect
 delivery. The beta also provides an explicit test-notification button.
 
-## Optional VirusTotal lookups (Beta 2)
+## Optional VirusTotal lookups (Beta 2 and later)
 
 When you choose Load EPM rules, the beta reads policy/rule names, file names,
 and SHA-256 file hashes from EPM elevation-rule policies visible to your Intune
@@ -101,10 +101,28 @@ optional feature only for data your organization permits you to share.
 
 The app does not send files, certificates, policy/rule names, tenant identifiers,
 or Microsoft Graph access tokens to VirusTotal. It does not initiate a new scan.
-The API key is entered in a masked input and retained in memory only, not saved
-to app settings. Clear key removes it from the input; closing the process ends
-the session. Windows memory-management and diagnostic behavior can retain memory
-independently, as described below.
+The API key is entered in a masked input. In Betas 2 and 3 it is session-only.
+Starting with Beta 4, **Remember API key** optionally saves it in Windows
+Credential Manager. This option is off by default. A saved key is protected by
+Windows and associated with the current Windows user on this computer; the app
+uses local-computer persistence, not credential roaming. The beta uses its own
+named credential entry, separate from the stable app. The key is not written to
+plain-text app settings or application logs.
+
+When enabled, the key is restored into the masked input on startup. Edits are
+saved when leaving the key field or closing the app. Unchecking the option
+removes the saved credential while retaining the current session's key.
+**Clear key** removes both copies. Failed saves/removals are displayed; a failed
+removal means a previously saved key may still exist and be restored next time.
+Retry Clear key if that happens. Uninstalling the app does not guarantee removal
+of a Windows credential: clear it first or remove the
+`Endvanta.EPMPolicyBuilderBeta_...VirusTotal.ApiKey` entry from Windows Credential
+Manager. As with other user credentials, software running as that Windows user
+may access the credential.
+
+Without this opt-in, closing the process ends the API-key session. Windows
+memory-management and diagnostic behavior can retain memory independently, as
+described below. Search and sorting remain local and do not submit any hashes.
 
 Open report opens the selected hash's VirusTotal page in your system browser,
 where VirusTotal's browser cookies, authentication, and policies apply.
