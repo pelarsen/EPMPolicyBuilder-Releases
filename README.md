@@ -9,9 +9,10 @@ source code. It is an independent tool, not a Microsoft product.
 
 Current release: **[1.0.10.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.10.0)**.
 
-**Optional notification beta:** [1.1.0 Beta 1](BETA.md) adds Windows notifications
-for new support-approved requests while the app is open and connected.
-It installs as a separate beta app; the stable release below is unchanged.
+**Optional beta:** [1.1.0 Beta 2](BETA-2.md) adds VirusTotal lookups for hashes
+in existing Intune EPM rules and retains Windows notifications for new
+support-approved requests. It updates the separate beta app; the stable release
+below is unchanged. VirusTotal requires your own appropriately licensed API key.
 
 | Download | Use |
 | --- | --- |

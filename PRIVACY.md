@@ -2,7 +2,7 @@
 
 **Publisher:** Endvanta
 
-**Effective date:** 21 December 2026
+**Effective date:** 23 December 2026
 
 **Privacy contact:** per@endvanta.com
 
@@ -84,6 +84,34 @@ delivered notifications; the app sets them to expire after one hour and on reboo
 Clicking a notification opens Support Approval without approving a request or
 uploading a policy. Windows notification settings and Do not disturb can affect
 delivery. The beta also provides an explicit test-notification button.
+
+## Optional VirusTotal lookups (Beta 2)
+
+When you choose Load EPM rules, the beta reads policy/rule names, file names,
+and SHA-256 file hashes from EPM elevation-rule policies visible to your Intune
+account. This inventory and subsequent lookup results remain in process memory.
+Loading rules does not itself contact VirusTotal.
+
+When you explicitly choose Check remaining hashes, the app sends each unique valid
+SHA-256 file hash to `https://www.virustotal.com/api/v3/files/{sha256}` and includes
+your VirusTotal API key in the `x-apikey` request header. VirusTotal receives the
+queried hashes, API key, and normal connection metadata such as your public IP
+address. Hashes may identify confidential or proprietary software; use this
+optional feature only for data your organization permits you to share.
+
+The app does not send files, certificates, policy/rule names, tenant identifiers,
+or Microsoft Graph access tokens to VirusTotal. It does not initiate a new scan.
+The API key is entered in a masked input and retained in memory only, not saved
+to app settings. Clear key removes it from the input; closing the process ends
+the session. Windows memory-management and diagnostic behavior can retain memory
+independently, as described below.
+
+Open report opens the selected hash's VirusTotal page in your system browser,
+where VirusTotal's browser cookies, authentication, and policies apply.
+VirusTotal processes submitted data under its own applicable terms and policies;
+Endvanta does not receive these hashes or keys through an Endvanta service.
+Use an API key licensed for your organization's business use.
+See [VirusTotal's privacy policy](https://docs.virustotal.com/docs/privacy-policy).
 
 ## Policy upload and recipients
 
