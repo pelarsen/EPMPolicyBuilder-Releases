@@ -2,7 +2,7 @@
 
 **Publisher:** Endvanta
 
-**Effective date:** 24 December 2026
+**Effective date:** 25 December 2026
 
 **Privacy contact:** per@endvanta.com
 
@@ -98,6 +98,15 @@ your VirusTotal API key in the `x-apikey` request header. VirusTotal receives th
 queried hashes, API key, and normal connection metadata such as your public IP
 address. Hashes may identify confidential or proprietary software; use this
 optional feature only for data your organization permits you to share.
+
+Starting with Beta 5, selecting a Support Approval request also automatically
+queries its valid file SHA-256 when a VirusTotal key is configured, including
+selected historical requests. Request hashes and returned reports are cached in
+memory for that app session; disconnecting clears this cache and changing the
+key invalidates it. The request's user/device identities, justification, and
+certificate data are not sent. The notification monitor does not trigger these
+lookups. Results are advisory and never automatically change approval decisions
+or policy matching conditions.
 
 The app does not send files, certificates, policy/rule names, tenant identifiers,
 or Microsoft Graph access tokens to VirusTotal. It does not initiate a new scan.
