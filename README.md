@@ -9,7 +9,8 @@ source code. It is an independent tool, not a Microsoft product.
 
 Current release: **[1.0.10.0](https://github.com/pelarsen/EPMPolicyBuilder-Releases/releases/tag/v1.0.10.0)**.
 
-**Optional beta:** [1.1.0 Beta 5](BETA-5.md) adds automatic VirusTotal checks
+**Optional beta:** [1.1.0 Beta 5.1](BETA-5-1.md) uses a shield icon for
+VirusTotal navigation and retains Beta 5's automatic VirusTotal checks
 for selected Support Approval requests. It retains optional API-key persistence
 using Windows Credential Manager. It retains VirusTotal detection scores,
 search, sortable columns, hash lookups for existing Intune EPM rules, and Windows
